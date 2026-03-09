@@ -1,0 +1,15 @@
+
+# Ignora il file con le credenziali (IMPORTANTISSIMO!)
+.env
+backend/.env
+
+# Ignora file di cache e ambienti virtuali Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Ignora i dati persistenti di Keycloak (se decidessi di montarli in locale)
+keycloak-data/
