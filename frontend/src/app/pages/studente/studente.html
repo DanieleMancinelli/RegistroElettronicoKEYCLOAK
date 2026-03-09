@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="card">
+    <h2>I Miei Voti</h2>
+    
+    @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+    @if (voti().length === 0) {
+      <p class="empty-state">Non hai ancora nessun voto. La tua pagella è vuota!</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>Voto</th>
+              <th>Assegnato da</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of voti(); track v.id) {
+              <tr>
+                <td><strong>{{ v.materia }}</strong></td>
+                <td>
+                  <span class="voto-pill" [class.success]="v.voto >= 6" [class.danger]="v.voto < 6">{{ v.voto }}</span>
+                </td>
+                <td class="text-muted">Prof. {{ v.docente }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -4,9 +4,9 @@ import jwt
 import requests
 
 # INSERISCI QUI I TUOI DATI DI KEYCLOAK
-KEYCLOAK_URL = "URL DI KEYCLOAK SENZA LO / FINALE"
-REALM = "NOME DEL REALM CREATO SU KEYCLOAK"
-CLIENT_ID = "CLIENT ID INSERITO SU KEYCKLOAK"
+KEYCLOAK_URL = "https://refactored-zebra-r475w47xrqrjc5q6r-8080.app.github.dev"
+REALM = "registro"
+CLIENT_ID = "registro-app"
 
 JWKS_URL = f"{KEYCLOAK_URL}/realms/{REALM}/protocol/openid-connect/certs"
 

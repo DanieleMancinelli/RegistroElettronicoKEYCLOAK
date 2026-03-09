@@ -1,0 +1,48 @@
+<div class="container">
+  
+  <div class="card">
+    <h2>Assegna Nuovo Voto</h2>
+    <form (ngSubmit)="addVoto()" class="modern-form">
+      <input [ngModel]="newStudente()" (ngModelChange)="newStudente.set($event)" name="studente" placeholder="Username Studente" required />
+      <input [ngModel]="newMateria()" (ngModelChange)="newMateria.set($event)" name="materia" placeholder="Materia" required />
+      <input type="number" [ngModel]="newVoto()" (ngModelChange)="newVoto.set($event)" name="voto" placeholder="Voto" required min="1" max="10"/>
+      <button type="submit" class="btn-submit">Registra</button>
+    </form>
+
+    @if (error()) { <div class="alert error">{{ error() }}</div> }
+    @if (message()) { <div class="alert success">{{ message() }}</div> }
+  </div>
+
+  <div class="card">
+    <h3>Registro Completo</h3>
+    @if (voti().length === 0) {
+      <p class="empty-state">Nessun voto registrato nel sistema.</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Studente</th>
+              <th>Materia</th>
+              <th>Voto</th>
+              <th>Inserito da</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of voti(); track v.id) {
+              <tr>
+                <td><strong>{{ v.studente }}</strong></td>
+                <td>{{ v.materia }}</td>
+                <td>
+                  <span class="voto-pill" [class.success]="v.voto >= 6" [class.danger]="v.voto < 6">{{ v.voto }}</span>
+                </td>
+                <td class="text-muted">Prof. {{ v.docente }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+</div>

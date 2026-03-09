@@ -1,0 +1,23 @@
+<nav>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  
+  @if (auth.isLoggedIn()) {
+    @if (auth.hasRole('docente')) {
+      <a routerLink="/docente" routerLinkActive="active">Registro Docente</a>
+    }
+    
+    @if (auth.hasRole('studente')) {
+      <a routerLink="/studente" routerLinkActive="active">I Miei Voti</a>
+    }
+
+    <span>Loggato come: <strong>{{ auth.getUsername() }}</strong></span>
+    <button (click)="auth.logout()">Logout</button>
+  } @else {
+    <span></span>
+    <button (click)="auth.login()" class="btn-submit" style="background-color: #198754;">Login</button>
+  }
+</nav>
+
+<main>
+  <router-outlet />
+</main>
