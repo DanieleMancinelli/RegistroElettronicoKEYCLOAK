@@ -1,34 +1,32 @@
 <div class="container">
-  <div class="card">
-    <h2>I Miei Voti</h2>
-    
-    @if (error()) { <div class="alert error">{{ error() }}</div> }
+  <h2 class="section-title">La Mia Pagella</h2>
+  
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
 
+  <div class="table-wrapper">
     @if (voti().length === 0) {
-      <p class="empty-state">Non hai ancora nessun voto. La tua pagella è vuota!</p>
+      <p class="empty-state">Non hai ancora nessun voto. Nessuna nuova, buona nuova!</p>
     } @else {
-      <div class="table-responsive">
-        <table class="modern-table">
-          <thead>
+      <table>
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>Voto</th>
+            <th>Assegnato da</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of voti(); track v.id) {
             <tr>
-              <th>Materia</th>
-              <th>Voto</th>
-              <th>Assegnato da</th>
+              <td class="studente-name">{{ v.materia }}</td>
+              <td>
+                <span class="voto-pill" [class.success]="v.voto >= 6" [class.danger]="v.voto < 6">{{ v.voto }}</span>
+              </td>
+              <td class="prof-name">Prof. {{ v.docente }}</td>
             </tr>
-          </thead>
-          <tbody>
-            @for (v of voti(); track v.id) {
-              <tr>
-                <td><strong>{{ v.materia }}</strong></td>
-                <td>
-                  <span class="voto-pill" [class.success]="v.voto >= 6" [class.danger]="v.voto < 6">{{ v.voto }}</span>
-                </td>
-                <td class="text-muted">Prof. {{ v.docente }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     }
   </div>
 </div>

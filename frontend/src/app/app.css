@@ -1,17 +1,16 @@
-/* Reset e sfondo pagina */
 :host {
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f0f2f5;
+  background-color: #f4f7f6;
+  color: #333;
   display: block;
   min-height: 100vh;
-  color: #333;
 }
 
-/* Navbar elegante con ombra */
+/* Navbar pulita */
 nav {
   background-color: #ffffff;
   padding: 15px 30px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   display: flex;
   align-items: center;
   margin-bottom: 30px;
@@ -21,129 +20,88 @@ nav a {
   color: #555;
   margin-right: 20px;
   font-weight: 500;
-  transition: color 0.2s;
-}
-nav a:hover { color: #0d6efd; }
-nav a.active {
-  color: #0d6efd;
-  font-weight: 600;
-}
-nav span {
-  margin-left: auto;
-  margin-right: 20px;
-  color: #666;
-}
-nav button {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 8px 16px;
+  padding: 8px 12px;
   border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
+  transition: all 0.2s;
+}
+nav a:hover { background-color: #f0f2f5; color: #0d6efd; }
+nav a.active { background-color: #e7f1ff; color: #0d6efd; font-weight: 600; }
+nav span { margin-left: auto; margin-right: 20px; color: #666; }
+nav button {
+  background-color: #dc3545; color: white; border: none;
+  padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500;
 }
 nav button:hover { background-color: #c82333; }
+.btn-login { background-color: #198754; }
+.btn-login:hover { background-color: #157347; }
 
-/* Contenitore centrale per le pagine */
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+/* Contenitore e Form */
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.section-title { color: #2c3e50; margin-bottom: 20px; font-size: 22px; }
 
-/* Stile a Card per i blocchi di contenuto */
-.card {
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  padding: 25px;
-  margin-bottom: 25px;
+.form-container {
+  background: white; padding: 25px; border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 30px;
 }
-.card h2, .card h3 {
-  margin-top: 0;
-  color: #2c3e50;
-  margin-bottom: 20px;
-}
-
-/* Form di inserimento */
-.modern-form {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  align-items: center;
-}
+.modern-form { display: flex; gap: 15px; flex-wrap: wrap; }
 .modern-form input {
-  padding: 10px 15px;
-  border: 1px solid #ced4da;
-  border-radius: 6px;
-  outline: none;
-  font-size: 14px;
-  flex: 1;
-  min-width: 150px;
+  padding: 10px 15px; border: 1px solid #ddd; border-radius: 6px;
+  flex: 1; min-width: 150px; font-size: 15px;
 }
-.modern-form input:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
-}
+.modern-form input:focus { border-color: #0d6efd; outline: none; box-shadow: 0 0 0 3px rgba(13,110,253,0.1); }
 .btn-submit {
-  background-color: #0d6efd;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.2s;
+  background-color: #0d6efd; color: white; border: none;
+  padding: 10px 25px; border-radius: 6px; cursor: pointer; font-weight: bold;
 }
 .btn-submit:hover { background-color: #0b5ed7; }
 
-/* Tabella moderna */
-.table-responsive {
-  overflow-x: auto;
+/* --- LA TABELLA BELLA --- */
+.table-wrapper {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  overflow: hidden; /* Importante per arrotondare gli angoli della tabella */
 }
-.modern-table {
+table {
   width: 100%;
   border-collapse: collapse;
 }
-.modern-table th, .modern-table td {
-  padding: 15px;
+th, td {
+  padding: 16px 20px;
   text-align: left;
-  border-bottom: 1px solid #e9ecef;
 }
-.modern-table th {
+th {
   background-color: #f8f9fa;
-  color: #495057;
-  font-weight: 600;
+  color: #6c757d;
+  font-size: 13px;
   text-transform: uppercase;
-  font-size: 12px;
   letter-spacing: 0.5px;
+  font-weight: 600;
+  border-bottom: 2px solid #e9ecef;
 }
-.modern-table tbody tr:hover {
-  background-color: #f8f9fa;
+td {
+  border-bottom: 1px solid #f1f3f5;
+  color: #495057;
+  font-size: 15px;
+  vertical-align: middle;
 }
+tbody tr:hover { background-color: #f8f9fa; }
+tbody tr:last-child td { border-bottom: none; }
 
-/* Badge (Pillole) per i voti */
+/* Dettagli della tabella */
+.studente-name { font-weight: 600; color: #212529; }
+.prof-name { color: #adb5bd; font-size: 13px; font-style: italic; }
+
+/* Pillole voti */
 .voto-pill {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-  font-size: 14px;
-  color: white;
-  text-align: center;
-  min-width: 20px;
+  display: inline-block; padding: 6px 12px; border-radius: 20px;
+  font-weight: bold; font-size: 14px; color: white; text-align: center; min-width: 25px;
 }
-.voto-pill.success { background-color: #198754; }
-.voto-pill.danger { background-color: #dc3545; }
+.voto-pill.success { background-color: #20c997; }
+.voto-pill.danger { background-color: #ff6b6b; }
 
-/* Messaggi ed extra */
-.alert {
-  padding: 12px 15px;
-  border-radius: 6px;
-  margin-top: 15px;
-  font-weight: 500;
-}
-.alert.error { background-color: #f8d7da; color: #842029; }
-.alert.success { background-color: #d1e7dd; color: #0f5132; }
-.text-muted { color: #6c757d; font-size: 14px; }
-.empty-state { text-align: center; color: #6c757d; font-style: italic; padding: 20px; }
+/* Alert ed Extra */
+.alert { padding: 12px 15px; border-radius: 6px; margin-top: 15px; font-weight: 500; }
+.alert.error { background-color: #fff5f5; color: #e03131; border: 1px solid #ffe3e3; }
+.alert.success { background-color: #ebfbee; color: #2b8a3e; border: 1px solid #d3f9d8; }
+.empty-state { text-align: center; color: #868e96; padding: 30px; font-style: italic; }
